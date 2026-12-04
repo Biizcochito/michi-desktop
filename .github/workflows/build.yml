@@ -1,0 +1,38 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compile
+        shell: pwsh
+        run: ./build.ps1
+      - name: Test idle behavior
+        shell: pwsh
+        run: ./test.ps1
+      - name: Package portable app
+        shell: pwsh
+        run: ./package.ps1
+      - name: Upload package and results
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Michi-desktop-win-x64
+          path: |
+            dist/Michi-desktop-win-x64.zip
+            dist/SHA256SUMS.txt
+            artifacts/logic-test.txt
+          if-no-files-found: error
