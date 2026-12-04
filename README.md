@@ -16,6 +16,24 @@ Requiere **Windows 10 u 11 de 64 bits y .NET Framework 4.8**, incluido en Window
 
 **Firma digital:** esta primera versión no tiene firma de editor. Control inteligente de aplicaciones puede bloquearla al no poder comprobar el publicador. La distribución mediante GitHub no elimina ese bloqueo; hace falta una firma aceptada por Windows para resolverlo manteniendo esa protección.
 
+## Si Windows bloquea Michi
+
+En Windows 11 puede aparecer el aviso **«Control inteligente de aplicaciones bloqueó una aplicación que podría no ser segura»** porque esta versión no tiene una firma de publicador reconocida. Pulsar **De acuerdo** solo cierra el aviso.
+
+Si confías en esta descarga y decides ejecutar la versión sin firma, puedes desactivar **Control inteligente de aplicaciones**:
+
+1. Abre **Inicio** y busca **Seguridad de Windows**.
+2. Entra en **Control de aplicaciones y navegador**.
+3. Abre **Configuración de Control inteligente de aplicaciones**.
+4. Lee el aviso de Windows y, si aceptas el cambio, selecciona **Desactivado**.
+5. Vuelve a abrir **Michi.exe**.
+
+**Este cambio reduce la protección para todas las aplicaciones del equipo, no solo para Michi.** Control inteligente de aplicaciones no permite una excepción individual. No hace falta desactivar el antivirus Microsoft Defender ni su protección en tiempo real. La posibilidad de volver a activar el control depende de la versión de Windows y de las actualizaciones instaladas; revisa el aviso antes de confirmar.
+
+Si la configuración no aparece o está administrada por tu organización, consulta con el administrador. Estos pasos corresponden específicamente al aviso de Control inteligente de aplicaciones.
+
+Más información: [preguntas frecuentes de Microsoft sobre Control inteligente de aplicaciones](https://support.microsoft.com/en-gb/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions).
+
 ## Un compañero para tus descansos
 
 - **Al escribir:** alterna las patitas y anima su pequeño teclado.
